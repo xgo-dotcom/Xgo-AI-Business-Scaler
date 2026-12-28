@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Xgo AI Business Scaler v1.0 — Repeatable AI Services System</title>
+<title>Xgo AI Business Scaler v1000.0 — Repeatable AI Services System</title>
 <style>
 *{box-sizing:border-box}
 :root{--bg:#f4f6fb;--card:#fff;--ink:#17203a;--mut:#5c6b8a;--acc:#5b5bd6;--acc2:#00a389;--warn:#e67e22;--line:#dfe5f2;--soft:#eef1fb}
@@ -54,10 +54,29 @@ ul.clean li:last-child{border-bottom:0}
 footer{padding:16px;text-align:center;color:var(--mut);font-size:12px}
 #toast{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;background:#17203a;color:#fff;padding:10px 14px;border-radius:10px;font-size:13px;display:none;z-index:10}
 </style>
+<style id="xgo-spec-style">
+/* Xgo new specifications v1000.0 (28 Dec 2026): left icon rail, phone-first, no overflow */
+html{overflow-x:hidden}
+body{padding-left:56px !important}
+img,canvas,video,iframe,svg{max-width:100%}
+input,select,textarea,button{max-width:100%}
+.xgo-rail{position:fixed;left:0;top:0;bottom:0;width:52px;z-index:9999;display:flex;flex-direction:column;gap:6px;align-items:center;padding:10px 4px;overflow-y:auto;overflow-x:hidden;background:#070d18;border-right:1px solid #1e3a5f;box-sizing:border-box;scrollbar-width:thin}
+.xgo-rail button{flex:0 0 auto;width:42px;height:42px;border-radius:10px;border:1px solid #1e3a5f;background:#0b1626;color:#7dd3fc;font-size:17px;line-height:1;cursor:pointer;padding:0}
+.xgo-rail button:hover,.xgo-rail button:focus-visible{background:#12325a;color:#fff;outline:2px solid #38bdf8;outline-offset:1px}
+.xgo-ver{display:inline-block;vertical-align:middle;margin-left:8px;padding:2px 9px;border-radius:999px;background:#0b2a4a;color:#7dd3fc;border:1px solid #1e5a8a;font-size:12px;font-weight:700;letter-spacing:.04em}
+.xgo-spec-help{box-sizing:border-box;width:calc(100% - 24px);max-width:960px;margin:18px auto;padding:16px 18px;background:#0b1220;color:#e2e8f0;border:1px solid #1e3a5f;border-radius:14px;line-height:1.55;font-size:15px;text-align:left}
+.xgo-spec-help h2{margin:0 0 8px;font-size:19px;color:#fff}
+.xgo-spec-help h3{margin:14px 0 6px;font-size:15px;color:#7dd3fc}
+.xgo-spec-help ol{margin:6px 0;padding-left:22px}
+.xgo-spec-help p{margin:6px 0}
+pre{overflow-x:auto;max-width:100%}
+.table-wrap{overflow-x:auto;max-width:100%}
+@media print{.xgo-rail,.xgo-spec-help{display:none !important}body{padding-left:0 !important}}
+</style>
 </head>
 <body>
 <header>
-<h1>Xgo AI Business Scaler</h1>
+<h1>Xgo AI Business Scaler</h1><span class="xgo-ver">v1000.0</span>
 <p>Package your AI skills into repeatable services — same steps, every client, every time.</p>
 </header>
 <div class="disclaimer"><strong>Planning tool only.</strong> Demo data is included so you can try it — edit or delete it. No income promises: any prices or earnings mentioned in videos are the presenter's claims, not guarantees. Set your own prices.</div>
@@ -171,7 +190,7 @@ footer{padding:16px;text-align:center;color:var(--mut);font-size:12px}
 <div class="bar"><i id="goalBar2"></i></div></div>
 </section>
 </main>
-<footer>Xgo AI Business Scaler v1.0 — original Xgo app. Data is stored only on this device (localStorage). Demo data only until you replace it.</footer>
+<footer>Xgo AI Business Scaler v1000.0 — original Xgo app. Data is stored only on this device (localStorage). Demo data only until you replace it.</footer>
 <div id="toast" role="status"></div>
 
 <script>
@@ -348,5 +367,60 @@ $("iDate").value=todayStr();
 fillServiceSelects();renderTemplates();renderAll();
 </script>
 <footer class="xgo-copyright" style="text-align:center;font-size:12px;opacity:.7;padding:12px;">© 2026 Joel Garland / Xgo — All rights reserved. Do not copy, redistribute or use commercially without permission.</footer>
+
+<nav class="xgo-rail" aria-label="Xgo AI Business Scaler sections">
+  <button type="button" data-xgo-target="top" title="Top" aria-label="Scroll to top">⌂</button>
+  <button type="button" data-xgo-target="0" title="Monthly goal progress" aria-label="Go to section: Monthly goal progress">▦</button>
+  <button type="button" data-xgo-target="1" title="Pipeline" aria-label="Go to section: Pipeline">◉</button>
+  <button type="button" data-xgo-target="2" title="How this system works" aria-label="Go to section: How this system works">☰</button>
+  <button type="button" data-xgo-target="3" title="Your 6 services" aria-label="Go to section: Your 6 services">▤</button>
+  <button type="button" data-xgo-target="4" title="Add a client" aria-label="Go to section: Add a client">⬢</button>
+  <button type="button" data-xgo-target="5" title="Clients" aria-label="Go to section: Clients">✦</button>
+  <button type="button" data-xgo-target="6" title="Start a project" aria-label="Go to section: Start a project">⬣</button>
+  <button type="button" data-xgo-target="help" title="Help, limits and privacy" aria-label="Go to help, limits and privacy">?</button>
+</nav>
+<section class="xgo-spec-help" id="xgo-help" aria-label="Help, honest limits and privacy">
+  <h2>Xgo AI Business Scaler <span class="xgo-ver">v1000.0</span></h2>
+  <p>Use the icon rail on the left to jump between sections on your phone — every button works. This is a separate, single-purpose Xgo package.</p>
+  <h3>How to use</h3>
+  <ol>
+    <li>Review the Dashboard for services, clients, active projects, income and goal progress.</li>
+    <li>Add clients, then start projects for them and move each project through Lead to Paid.</li>
+    <li>Follow the delivery workflow checklist for the service and use the templates (edit, then copy to send).</li>
+    <li>Record income manually and set monthly goals to track progress.</li>
+  </ol>
+  <h3>Honest limits</h3>
+  <p>Planning tool only with demo data included — edit or delete it. No income promises, no real payments/invoices/accounting, and no AI runs inside the app. Not accounting or tax advice.</p>
+  <h3>Local &amp; privacy</h3>
+  <p>Local only: clients, projects, income and goals are stored in this browser (localStorage). No account and no network calls.</p>
+  <p>© Joel Garland / Xgo — All Rights Reserved. Ask first / open an issue before coding; pull requests only, at least one approval, and moelzy merges.</p>
+</section>
+
+<script>
+/* Xgo v1000.0 left icon rail: every button scrolls to top, a section, or help */
+(function(){
+  function go(el){
+    if(!el){try{window.scrollTo({top:0,behavior:'smooth'});}catch(e){window.scrollTo(0,0);}return;}
+    var panel=el.closest?el.closest('[id^="panel-"],[id^="tab-"]'):null;
+    if(panel){
+      var key=panel.id.replace(/^(panel|tab)-/,'');
+      var tab=document.querySelector('[data-tab="'+key+'"]')||document.getElementById('tab'+key.charAt(0).toUpperCase()+key.slice(1));
+      if(tab&&el.offsetParent===null){try{tab.click();}catch(e){}}
+    }
+    if(el.offsetParent===null){var vis=heads.filter(function(h){return h.offsetParent!==null;})[0];if(vis&&vis!==el)el=vis;}
+    try{el.scrollIntoView({behavior:'smooth',block:'start'});}catch(e){try{el.scrollIntoView();}catch(e2){}}
+  }
+  var heads=Array.prototype.slice.call(document.querySelectorAll('h2')).filter(function(h){return !h.closest('#xgo-help');});
+  document.querySelectorAll('.xgo-rail button[data-xgo-target]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var t=btn.getAttribute('data-xgo-target');
+      if(t==='top'){go(null);}
+      else if(t==='help'){go(document.getElementById('xgo-help'));}
+      else{go(heads[parseInt(t,10)]||null);}
+    });
+  });
+})();
+</script>
+
 </body>
 </html>

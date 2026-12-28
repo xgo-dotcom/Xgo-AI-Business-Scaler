@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/** Xgo AI Business Scaler v1.0 — jsdom regression tests.
+/** Xgo AI Business Scaler v1000.0 — jsdom regression tests.
  * Run: node test.js (jsdom: npm install jsdom, or falls back to
  * /tmp/ned-slim-test/node_modules/jsdom). Exits 0 when all checks pass. */
 "use strict";
@@ -33,8 +33,8 @@ const EXPECTED_SERVICES = ["3D Space Modelling", "Automated Design Systems", "AI
 (async () => {
   await sleep(50);
 
-  await check("page loads: title v1.0, 8 tabs, no JS errors", () => {
-    assert(document.title.includes("v1.0"), "title: " + document.title);
+  await check("page loads: title v1000.0, 8 tabs, no JS errors", () => {
+    assert(document.title.includes("v1000.0"), "title: " + document.title);
     assert(document.querySelectorAll("nav.tabs button").length === 8, "tabs: " + document.querySelectorAll("nav.tabs button").length);
     assert(errors.length === 0, "JS errors: " + errors.join(" | "));
   });
@@ -137,6 +137,12 @@ const EXPECTED_SERVICES = ["3D Space Modelling", "Automated Design Systems", "AI
     assert(document.getElementById("goalSummary").textContent.includes("5,000"), "summary: " + document.getElementById("goalSummary").textContent);
     assert(document.getElementById("goalPct").textContent.includes("23%"), "pct: " + document.getElementById("goalPct").textContent);
   });
+  // Xgo new specifications v1000.0 checks
+  await check('spec v1000.0 in title and visible on page', () => { assert(document.title.includes('v1000.0') && document.body.textContent.includes('v1000.0')); });
+  await check('spec left icon rail with labelled buttons', () => { assert(document.querySelectorAll('.xgo-rail button').length >= 4 && [...document.querySelectorAll('.xgo-rail button')].every(b => b.getAttribute('aria-label') && b.getAttribute('data-xgo-target'))); });
+  await check('spec help section: steps, honest limits, privacy, licence', () => { assert(!!document.getElementById('xgo-help') && document.getElementById('xgo-help').textContent.includes('How to use') && document.getElementById('xgo-help').textContent.includes('Honest limits') && document.getElementById('xgo-help').textContent.includes('privacy') && document.getElementById('xgo-help').textContent.includes('All Rights Reserved')); });
+  await check('spec rail buttons click without throwing', () => { assert((() => { try { document.querySelectorAll('.xgo-rail button').forEach(b => b.click()); return true; } catch (e) { return false; } })()); });
+  await check('spec phone-first css: viewport, rail padding, no overflow-x', () => { assert(!!document.querySelector('meta[name=viewport]') && html.includes('padding-left:56px') && html.includes('overflow-x:hidden') && html.includes('.xgo-rail{position:fixed;left:0')); });
   await check("no JS errors after all interactions", () => {
     assert(errors.length === 0, "JS errors: " + errors.join(" | "));
   });
