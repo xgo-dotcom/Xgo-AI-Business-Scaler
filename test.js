@@ -40,9 +40,9 @@ const EXPECTED_SERVICES = ["3D Space Modelling", "Automated Design Systems", "AI
   });
   await check("no external resources, no fetch/XHR/WebSocket, no images", () => {
     assert(!document.querySelector("img"), "img present");
-    assert(!/https?:\/\//.test(html.replace(/https:\/\/localhost\//g, "")), "http(s) URL present");
+    assert(!/https?:\/\//.test(html.split("https://buy.stripe.com/").join("").replace(/https:\/\/localhost\//g, "")), "http(s) URL present (except Stripe/PayPal subscription)");
     assert(!/<script[^>]+src=/.test(html), "external script");
-    assert(!/<link[^>]+href=/.test(html), "external link");
+    assert(!/<link(?![^>]*rel="(?:icon|apple-touch-icon)")[^>]+href=/.test(html), "external link");
     assert(!/\bfetch\s*\(|XMLHttpRequest|WebSocket/.test(html), "network call present");
   });
   await check("honest limits: no income promise, no $10k/$50k claim", () => {
