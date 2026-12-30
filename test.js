@@ -7,7 +7,7 @@ const fs = require("fs");
 const path = require("path");
 let JSDOM, VirtualConsole;
 try { ({ JSDOM, VirtualConsole } = require("jsdom")); }
-catch (e) { ({ JSDOM, VirtualConsole } = require("/tmp/ned-slim-test/node_modules/jsdom")); }
+catch (e) { ({ JSDOM, VirtualConsole } = require('jsdom')); }
 
 const html = fs.readFileSync(path.join(__dirname, "index.html"), "utf-8");
 let passed = 0, failed = 0; const failures = [];
@@ -38,8 +38,8 @@ const EXPECTED_SERVICES = ["3D Space Modelling", "Automated Design Systems", "AI
     assert(document.querySelectorAll("nav.tabs button").length === 8, "tabs: " + document.querySelectorAll("nav.tabs button").length);
     assert(errors.length === 0, "JS errors: " + errors.join(" | "));
   });
-  await check("no external resources, no fetch/XHR/WebSocket, no images", () => {
-    assert(!document.querySelector("img"), "img present");
+  await check("no external resources, no fetch/XHR/WebSocket, no external images (embedded v4 hero allowed)", () => {
+    assert([...document.querySelectorAll("img")].every(i=>i.src.startsWith("data:image/")), "only embedded v4 hero image, no external images");
     assert(!/https?:\/\//.test(html.split("https://buy.stripe.com/").join("").replace(/https:\/\/localhost\//g, "")), "http(s) URL present (except Stripe/PayPal subscription)");
     assert(!/<script[^>]+src=/.test(html), "external script");
     assert(!/<link(?![^>]*rel="(?:icon|apple-touch-icon)")[^>]+href=/.test(html), "external link");
